@@ -10,23 +10,23 @@ Um die App herunterzuladen, drücke [hier](https://github.com/mtrv21/Capture/rel
 
 ## Motivation und Produktziele
 
-Capture lÃ¶st das Problem, lange Inhalte aus PowerShell, AWS, Webseiten und Desktop-Apps vollstÃ¤ndig zu dokumentieren. Einzelne Screenshots kÃ¶nnen wichtige Stellen auslassen und sind mÃ¼hsam zusammenzusetzen. Capture erstellt daraus eine lange Aufnahme und kann einzelne Ausschnitte speichern.
+Capture löst das Problem, lange Inhalte aus PowerShell, AWS, Webseiten und Desktop-Apps vollständig zu dokumentieren. Bei vielen einzelnen Screenshots können wichtige Stellen fehlen; das Zusammensetzen kostet zusätzlich Zeit. Capture erstellt daraus eine lange Aufnahme und kann bei Bedarf einzelne Ausschnitte speichern. Für die Nutzung braucht es kein AWS-Konto.
 
-Capture fasst scrollbare Inhalte aus verschiedenen Apps und Webseiten in einer langen Aufnahme zusammen. Das Gesamtbild kann weitergegeben oder in einzelne Ausschnitte unterteilt und exportiert werden.
+Capture fasst scrollbare Inhalte aus **verschiedenen Apps und Webseiten** in einer einzigen langen Aufnahme zusammen. Das ganze Bild kann direkt weitergegeben werden; bei Bedarf lassen sich einzelne Ausschnitte auswählen, kopieren oder separat exportieren.
 
-Bei der Entwicklung standen ZuverlÃ¤ssigkeit, FlexibilitÃ¤t, Benutzerfreundlichkeit und wartbarer Code im Vordergrund.
+Bei der Entwicklung standen diese Anforderungen im Vordergrund:
 
 - **Zuverlässigkeit:** Der ganze relevante Inhalt soll in einer fortlaufenden Aufnahme landen, damit wichtige Abschnitte nicht zwischen vielen Einzelbildern verloren gehen.
 - **Flexibilität:** Ein Fenster oder ein frei gewählter Bildschirmbereich soll aufgenommen werden können. Manuelles Scrollen und automatisches Scrollen sollen möglich sein.
 - **Saubere Ergebnisse:** Das Aufnahme-Menü soll nicht im fertigen Screenshot auftauchen, auch nicht bei der Nutzung mit nur einem Monitor. Die Vorschau bietet Zoom, Ausschnittauswahl und gängige Exportwege.
 - **Benutzerfreundlichkeit:** Die Schritte sollen verständlich sein, Schaltflächen lesbar bleiben, unnötige Kopfzeilen keinen Platz wegnehmen und die Vorschau übersichtlich mittig erscheinen.
-- **Wartbarkeit:** Der Code ist in klar abgegrenzte Bereiche aufgeteilt. PlattformunabhÃ¤ngiger Kern, Windows-Funktionen und OberflÃ¤che haben getrennte ZustÃ¤ndigkeiten.
+- **Wartbarkeit:** Der Code ist in klar abgegrenzte Bereiche aufgeteilt. Plattformunabhängiger Kern, Windows-Funktionen und Oberfläche haben getrennte Zuständigkeiten; dadurch bleibt der Code übersichtlich und lässt sich gezielter erweitern.
 
-Capture wurde anhand praktischer Nutzungsszenarien verbessert. Dazu zÃ¤hlen Stitching-QualitÃ¤t, Bereichsauswahl, Aufnahmeablauf, eine lesbare OberflÃ¤che, zentrierte Vorschau und das Ausblenden des Aufnahme-MenÃ¼s bei Ein-Monitor-Aufnahmen.
+Capture wurde anhand praktischer Nutzungsszenarien iterativ verbessert: Dazu gehören die Stitching-Qualität, die Bereichsauswahl, der Aufnahmeablauf, die Lesbarkeit der Oberfläche, die zentrierte Vorschau und das Ausblenden des Aufnahme-Menüs bei Ein-Monitor-Aufnahmen.
 
 ## Open Source
 
-Der Quellcode ist Ã¶ffentlich einsehbar.
+Der Quellcode ist öffentlich einsehbar. Eine Lizenzdatei ist aktuell noch nicht enthalten; das Repository steht deshalb noch nicht unter einer Open-Source-Lizenz.
 
 ## Architektur
 
