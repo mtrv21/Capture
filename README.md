@@ -60,7 +60,7 @@ Die Lösung ist bewusst plattformgetrennt aufgebaut, damit macOS später ergänz
 ### Bauen
 
 ```powershell
-dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -o artifacts\Capture-1.0.0-standalone
+dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -p:DebugType=None -p:DebugSymbols=false -o artifacts\Capture-1.0.0-standalone
 ```
 
 ### Windows-Installer erstellen
