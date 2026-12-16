@@ -6,7 +6,7 @@ Lokales Windows-Desktop-Tool für Scroll-Screenshots (PowerShell, Browser, AWS-K
 
 ## Download für Windows
 
-Die aktuelle Windows-Version gibt es auf der [GitHub-Releases-Seite](https://github.com/mtrv21/Capture/releases/latest). Lade die ZIP-Datei herunter, entpacke sie vollständig und starte `Capture.exe`. Benötigt werden Windows 10 (ab Build 19041) oder Windows 11 (x64) sowie die **.NET 11 Desktop Runtime**. Das Windows App SDK ist im ZIP enthalten.
+Die aktuelle Windows-Version gibt es auf der [GitHub-Releases-Seite](https://github.com/mtrv21/Capture/releases/latest). Lade die ZIP-Datei herunter, entpacke sie vollständig und starte `Capture.exe`. Die .NET-Laufzeit und das Windows App SDK sind im ZIP enthalten. Du musst nichts zusätzlich installieren. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
 
 ## Motivation und Produktziele
 
@@ -53,18 +53,20 @@ Die Lösung ist bewusst plattformgetrennt aufgebaut, damit macOS später ergänz
 ### Voraussetzungen (Laufzeit & Build)
 
 - **Windows 10 (ab 19041) oder Windows 11 (x64)**
-- **.NET 11 Desktop Runtime** (bzw. **.NET 11 SDK** zum Bauen, Version `11.0.100` installiert)
+- **.NET 11 SDK** zum Bauen (Version `11.0.100` oder neuer)
 - **Windows App SDK 1.7**: Wird durch `WindowsAppSDKSelfContained=true` direkt in den Ausgabeordner mitgeliefert — es ist **keine** separate MSIX-Installation nötig.
 
 ### Bauen
 
 ```powershell
-dotnet build src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -m:1
+dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -o artifacts\Capture-1.0.0
 ```
 
 ### Starten
 
-Direkt über die erzeugte `.exe` (oder per Doppelklick im Explorer):
+Das veröffentlichte ZIP enthält die App, die .NET-Laufzeit und das Windows App SDK. Nach dem Entpacken startest du `Capture.exe` per Doppelklick. Es ist keine zusätzliche Runtime-Installation nötig.
+
+Beim lokalen Bauen wird die Anwendung direkt aus dem Ausgabeordner gestartet:
 
 ```powershell
 .\src\ScrollCapture.App\bin\Release\net11.0-windows10.0.22621.0\win-x64\Capture.exe
