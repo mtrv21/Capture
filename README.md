@@ -6,9 +6,7 @@ Lokales Windows-Desktop-Tool für Scroll-Screenshots (PowerShell, Browser, AWS-K
 
 ## Download für Windows
 
-Die aktuelle Windows-Version gibt es auf der [GitHub-Releases-Seite](https://github.com/mtrv21/Capture/releases/latest). Für die normale Installation lade `Capture-Setup-...-Windows-x64.exe` herunter und starte das Setup. Capture wird im Benutzerprofil installiert und erscheint danach im Startmenü und in der Windows-Suche. Eine Desktopverknüpfung kann während des Setups optional erstellt werden. Die .NET-Laufzeit und das Windows App SDK sind im Installer enthalten; es muss nichts separat heruntergeladen oder installiert werden. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
-
-Das ZIP-Paket ist weiterhin als portable Variante verfügbar: vollständig entpacken und `Capture.exe` starten.
+Um die App herunterzuladen, drücke [hier](https://github.com/mtrv21/Capture/releases/latest/download/Capture-Setup-1.0.0-Windows-x64.exe). Der Installer wird direkt heruntergeladen. Starte danach das Setup. Capture wird im Benutzerprofil installiert und erscheint im Startmenü und in der Windows-Suche. Eine Desktopverknüpfung kann während des Setups optional erstellt werden. Die .NET-Laufzeit und das Windows App SDK sind im Installer enthalten; es muss nichts separat heruntergeladen oder installiert werden. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
 
 ## Motivation und Produktziele
 
@@ -77,7 +75,7 @@ Der Installer wird unter `artifacts\Capture-Setup-1.0.0-Windows-x64.exe` erstell
 
 ### Starten
 
-Der Installer legt die App samt .NET-Laufzeit und Windows App SDK im Benutzerprofil ab und erstellt einen Startmenü-Eintrag. Die portable ZIP-Variante enthält ebenfalls alle Laufzeitdateien und kann ohne Installation gestartet werden.
+Der Installer legt die App samt .NET-Laufzeit und Windows App SDK im Benutzerprofil ab und erstellt einen Startmenü-Eintrag.
 
 Beim lokalen Bauen wird die Anwendung direkt aus dem Ausgabeordner gestartet:
 
