@@ -10,19 +10,13 @@ Um die App herunterzuladen, drücke [hier](https://github.com/mtrv21/Capture/rel
 
 ## Motivation und Produktziele
 
-Capture löst das Problem, lange Inhalte aus PowerShell, AWS, Webseiten und Desktop-Apps vollständig zu dokumentieren. Bei vielen einzelnen Screenshots können wichtige Stellen fehlen; das Zusammensetzen kostet zusätzlich Zeit. Capture erstellt daraus eine lange Aufnahme und kann bei Bedarf einzelne Ausschnitte speichern. Für die Nutzung braucht es kein AWS-Konto.
+Ich habe Capture angefangen, weil mich das ständige Erstellen von Screenshots für meine Aufgaben genervt hat. Bei langen Inhalten in PowerShell, AWS, Webseiten und anderen Apps musste ich immer wieder scrollen und viele einzelne Bilder machen. Dabei habe ich mehr als einmal einen wichtigen Abschnitt vergessen. Danach alles zusammenzusuchen und abzugeben war mühsam.
 
-Capture fasst scrollbare Inhalte aus **verschiedenen Apps und Webseiten** in einer einzigen langen Aufnahme zusammen. Das ganze Bild kann direkt weitergegeben werden; bei Bedarf lassen sich einzelne Ausschnitte auswählen, kopieren oder separat exportieren.
+Die ersten Ergebnisse waren auch nicht das, was ich wollte: Die Bilder wirkten wie mehrere Screenshots, die einfach untereinandergeklebt wurden. Manchmal startete die Aufnahme direkt, obwohl ich zuerst den Bereich auswählen wollte. Andere Apps, zum Beispiel Copilot Chat, wurden nicht erkannt. Ich wollte selbst bestimmen können, was aufgenommen wird, und dann in Ruhe starten – entweder Capture scrollt für mich oder ich scrolle selbst.
 
-Bei der Entwicklung standen diese Anforderungen im Vordergrund:
+Auch die Oberfläche hat mich gestört. Beschriftungen waren zu klein, manche Knöpfe schwer zu verstehen und die Vorschau sass nicht so, wie ich es erwartet hatte. Bei einem Monitor durfte ausserdem das Aufnahme-Menü nicht im fertigen Screenshot auftauchen. Genau solche Dinge habe ich beim Testen immer wieder bemängelt und verbessert.
 
-- **Zuverlässigkeit:** Der ganze relevante Inhalt soll in einer fortlaufenden Aufnahme landen, damit wichtige Abschnitte nicht zwischen vielen Einzelbildern verloren gehen.
-- **Flexibilität:** Ein Fenster oder ein frei gewählter Bildschirmbereich soll aufgenommen werden können. Manuelles Scrollen und automatisches Scrollen sollen möglich sein.
-- **Saubere Ergebnisse:** Das Aufnahme-Menü soll nicht im fertigen Screenshot auftauchen, auch nicht bei der Nutzung mit nur einem Monitor. Die Vorschau bietet Zoom, Ausschnittauswahl und gängige Exportwege.
-- **Benutzerfreundlichkeit:** Die Schritte sollen verständlich sein, Schaltflächen lesbar bleiben, unnötige Kopfzeilen keinen Platz wegnehmen und die Vorschau übersichtlich mittig erscheinen.
-- **Wartbarkeit:** Der Code ist in klar abgegrenzte Bereiche aufgeteilt. Plattformunabhängiger Kern, Windows-Funktionen und Oberfläche haben getrennte Zuständigkeiten; dadurch bleibt der Code übersichtlich und lässt sich gezielter erweitern.
-
-Capture wurde anhand praktischer Nutzungsszenarien iterativ verbessert: Dazu gehören die Stitching-Qualität, die Bereichsauswahl, der Aufnahmeablauf, die Lesbarkeit der Oberfläche, die zentrierte Vorschau und das Ausblenden des Aufnahme-Menüs bei Ein-Monitor-Aufnahmen.
+Mein Ziel war eine einfache App, die den ganzen Inhalt möglichst sauber in einem langen Bild erfasst. Danach soll ich das ganze Bild abgeben oder nur die wichtigen Stellen ausschneiden können. Capture soll mit möglichst vielen Apps funktionieren und ohne unnötige Schritte auskommen. Bei der Umsetzung habe ich auch darauf geachtet, den Code übersichtlich aufzubauen, damit ich ihn später besser verstehen und erweitern kann.
 
 ## Open Source
 
