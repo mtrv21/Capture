@@ -1,0 +1,137 @@
+namespace ScrollCapture.Core.Localization;
+
+public enum AppLanguage
+{
+    German,
+    English
+}
+
+public static class AppStrings
+{
+    public static AppLanguage CurrentLanguage { get; set; } = AppLanguage.German;
+
+    public static string Get(string key) => (CurrentLanguage, key) switch
+    {
+        // Header & general
+        (AppLanguage.German, "AppTitle") => "Capture",
+        (AppLanguage.English, "AppTitle") => "Capture",
+        (AppLanguage.German, "AppSubtitle") => "Lokale Scroll-Screenshots für Windows — PowerShell, Browser, AWS & Desktop-Apps",
+        (AppLanguage.English, "AppSubtitle") => "Local scroll screenshots for Windows — PowerShell, browsers, AWS & desktop apps",
+        (AppLanguage.German, "PrivacyBadge") => "100% lokal · Keine Cloud · Keine Eingaben in Ziel-Apps",
+        (AppLanguage.English, "PrivacyBadge") => "100% local · No cloud · No edits to target apps",
+
+        // Target selection
+        (AppLanguage.German, "TargetSectionTitle") => "1. Ziel auswählen",
+        (AppLanguage.English, "TargetSectionTitle") => "1. Select Target",
+        (AppLanguage.German, "RefreshWindows") => "Aktualisieren",
+        (AppLanguage.English, "RefreshWindows") => "Refresh",
+        (AppLanguage.German, "SelectWindow") => "Geöffnetes Fenster",
+        (AppLanguage.English, "SelectWindow") => "Open Window",
+        (AppLanguage.German, "SelectRegionBtn") => "Bereich auf Bildschirm wählen (Strg+R)",
+        (AppLanguage.English, "SelectRegionBtn") => "Select Screen Region (Ctrl+R)",
+        (AppLanguage.German, "DetectScrollAreaBtn") => "Scroll-Bereich erkennen",
+        (AppLanguage.English, "DetectScrollAreaBtn") => "Detect Scroll Area",
+        (AppLanguage.German, "FlashTargetBtn") => "Bereich kurz markieren",
+        (AppLanguage.English, "FlashTargetBtn") => "Highlight Target",
+        (AppLanguage.German, "NoScrollAreaFound") => "Kein eigener Scroll-Container erkannt (z. B. Copilot, WebView oder geschütztes Fenster). Wähle einfach „Bereich auf Bildschirm wählen“ für eine präzise manuelle Auswahl.",
+        (AppLanguage.English, "NoScrollAreaFound") => "No dedicated scroll container detected (e.g., Copilot, WebView, or protected window). Use Select Screen Region for a precise manual rectangle.",
+        (AppLanguage.German, "ScrollAreaLabel") => "Erkannter Scroll-Bereich:",
+        (AppLanguage.English, "ScrollAreaLabel") => "Detected Scrollable Area:",
+        (AppLanguage.German, "FullWindowClient") => "Gesamter Fensterinhalt",
+        (AppLanguage.English, "FullWindowClient") => "Full Window Content",
+        (AppLanguage.German, "ActiveTargetLabel") => "Aktuelles Ziel:",
+        (AppLanguage.English, "ActiveTargetLabel") => "Current Target:",
+        (AppLanguage.German, "NoTargetSelected") => "Bitte zuerst ein Fenster oder einen Bildschirmbereich auswählen.",
+        (AppLanguage.English, "NoTargetSelected") => "Please select a window or screen region first.",
+        (AppLanguage.German, "ElevatedWarning") => "Hinweis: Dieses Fenster läuft mit Administratorrechten. Windows blockiert automatisches Scrollen für nicht erhöhte Apps (UIPI). Nutze die manuelle Scroll-Aufnahme oder starte Capture als Administrator.",
+        (AppLanguage.English, "ElevatedWarning") => "Note: This window runs elevated (Administrator). Windows UIPI blocks automatic scrolling from non-elevated apps. Use Manual Scroll Capture or run Capture as Administrator.",
+
+        // Capture controls
+        (AppLanguage.German, "CaptureSectionTitle") => "2. Aufnahme starten",
+        (AppLanguage.English, "CaptureSectionTitle") => "2. Start Capture",
+        (AppLanguage.German, "StartManualBtn") => "Manuelle Scroll-Aufnahme (Strg+M)",
+        (AppLanguage.English, "StartManualBtn") => "Manual Scroll Capture (Ctrl+M)",
+        (AppLanguage.German, "StartAutoBtn") => "Automatische Scroll-Aufnahme (Strg+A)",
+        (AppLanguage.English, "StartAutoBtn") => "Auto Scroll Capture (Ctrl+A)",
+        (AppLanguage.German, "ManualHint") => "Du scrollst selbst (Mausrad, Bild-ab oder Scrollleiste). Capture nimmt automatisch neue Abschnitte auf.",
+        (AppLanguage.English, "ManualHint") => "You scroll manually (mouse wheel, PageDown, or scrollbar). Capture saves each new section automatically.",
+        (AppLanguage.German, "AutoHint") => "Capture scrollt schrittweise nach unten. Falls eine App nicht reagiert, wird automatisch auf manuelles Scrollen hingewiesen.",
+        (AppLanguage.English, "AutoHint") => "Capture scrolls down step by step. If an app does not respond, manual capture is offered right away.",
+        (AppLanguage.German, "PauseBtn") => "Pause",
+        (AppLanguage.English, "PauseBtn") => "Pause",
+        (AppLanguage.German, "ResumeBtn") => "Fortsetzen",
+        (AppLanguage.English, "ResumeBtn") => "Resume",
+        (AppLanguage.German, "FinishBtn") => "Aufnahme beenden & prüfen (F9)",
+        (AppLanguage.English, "FinishBtn") => "Finish & Preview (F9)",
+        (AppLanguage.German, "CancelBtn") => "Abbrechen (Esc)",
+        (AppLanguage.English, "CancelBtn") => "Cancel (Esc)",
+        (AppLanguage.German, "SwitchToManualBtn") => "Jetzt manuell aufnehmen",
+        (AppLanguage.English, "SwitchToManualBtn") => "Switch to Manual Capture",
+
+        // Status & errors
+        (AppLanguage.German, "StatusCapturingManual") => "Manuelle Aufnahme läuft — scrolle jetzt im Ziel-Fenster. Klicke auf „Beenden“, wenn du fertig bist.",
+        (AppLanguage.English, "StatusCapturingManual") => "Manual capture running — scroll in the target window now. Click Finish when done.",
+        (AppLanguage.German, "StatusCapturingAuto") => "Automatische Aufnahme läuft — bitte Maus und Tastatur kurz ruhen lassen.",
+        (AppLanguage.English, "StatusCapturingAuto") => "Auto capture running — please leave mouse and keyboard idle.",
+        (AppLanguage.German, "HudCaptureExclusionWarning") => "Windows konnte das Aufnahme-Menü nicht aus Bildschirmaufnahmen ausblenden. Es könnte im Screenshot sichtbar sein.",
+        (AppLanguage.English, "HudCaptureExclusionWarning") => "Windows could not exclude the capture controls from screen captures. They may appear in the screenshot.",
+        (AppLanguage.German, "StatusPaused") => "Aufnahme pausiert.",
+        (AppLanguage.English, "StatusPaused") => "Capture paused.",
+        (AppLanguage.German, "StatusCompleted") => "Aufnahme abgeschlossen.",
+        (AppLanguage.English, "StatusCompleted") => "Capture completed.",
+        (AppLanguage.German, "AutoScrollNoMovement") => "Das Ziel-Fenster hat nicht auf automatisches Scrollen reagiert (z. B. benutzerdefinierter Scroll-Container, geschütztes Fenster oder fehlender Fokus). Du kannst direkt mit der manuellen Scroll-Aufnahme fortfahren.",
+        (AppLanguage.English, "AutoScrollNoMovement") => "The target window did not respond to automatic scrolling (e.g., custom scroll container, protected window, or focus restriction). You can continue with Manual Scroll Capture.",
+        (AppLanguage.German, "CaptureFailed") => "Aufnahme fehlgeschlagen:",
+        (AppLanguage.English, "CaptureFailed") => "Capture failed:",
+        (AppLanguage.German, "TargetLost") => "Das ausgewählte Fenster wurde geschlossen oder minimiert.",
+        (AppLanguage.English, "TargetLost") => "The selected window was closed or minimized.",
+        (AppLanguage.German, "StartCaptureBtn") => "Aufnahme starten",
+        (AppLanguage.English, "StartCaptureBtn") => "Start Capture",
+        (AppLanguage.German, "ModeManualLabel") => "Manuell scrollen (Empfohlen)",
+        (AppLanguage.English, "ModeManualLabel") => "Manual Scroll (Recommended)",
+        (AppLanguage.German, "ModeAutoLabel") => "Automatisch scrollen",
+        (AppLanguage.English, "ModeAutoLabel") => "Auto Scroll",
+        (AppLanguage.German, "CountdownMessage") => "Wechsle jetzt zum Zielfenster… Start in",
+        (AppLanguage.English, "CountdownMessage") => "Switch to target window now… Starting in",
+        (AppLanguage.German, "StartNowBtn") => "Sofort starten",
+        (AppLanguage.English, "StartNowBtn") => "Start Now",
+        (AppLanguage.German, "TooFastWarning") => "Zu schnell gescrollt — bitte etwas langsamer oder kurz zurückscrollen.",
+        (AppLanguage.English, "TooFastWarning") => "Scrolled too fast — please slow down or scroll back slightly.",
+        (AppLanguage.German, "UnmatchedJumpWarning") => "Hinweis: Mindestens ein zu schneller Sprung ohne Überlappung wurde übersprungen, um doppelte Bereiche zu vermeiden.",
+        (AppLanguage.English, "UnmatchedJumpWarning") => "Note: At least one fast jump without overlap was skipped to avoid duplicate sections.",
+
+        // Preview & Export
+        (AppLanguage.German, "PreviewSectionTitle") => "3. Vorschau, Ausschnitt & Export",
+        (AppLanguage.English, "PreviewSectionTitle") => "3. Preview, Crop & Export",
+        (AppLanguage.German, "SavePngBtn") => "Ganzes Bild als PNG (Strg+S)",
+        (AppLanguage.English, "SavePngBtn") => "Save Full PNG (Ctrl+S)",
+        (AppLanguage.German, "CopyAllBtn") => "Ganzes Bild kopieren (Strg+C)",
+        (AppLanguage.English, "CopyAllBtn") => "Copy Full Image (Ctrl+C)",
+        (AppLanguage.German, "ExportPdfPagedBtn") => "PDF (Mehrseitig A4)",
+        (AppLanguage.English, "ExportPdfPagedBtn") => "PDF (Paged A4)",
+        (AppLanguage.German, "ExportPdfSingleBtn") => "PDF (Eine lange Seite)",
+        (AppLanguage.English, "ExportPdfSingleBtn") => "PDF (Single Long Page)",
+        (AppLanguage.German, "SaveJpegBtn") => "JPEG (Optional)",
+        (AppLanguage.English, "SaveJpegBtn") => "JPEG (Optional)",
+        (AppLanguage.German, "CropCopyBtn") => "Ausschnitt kopieren",
+        (AppLanguage.English, "CropCopyBtn") => "Copy Selection",
+        (AppLanguage.German, "CropSaveBtn") => "Ausschnitt als PNG",
+        (AppLanguage.English, "CropSaveBtn") => "Save Selection PNG",
+        (AppLanguage.German, "ClearCropBtn") => "Auswahl aufheben",
+        (AppLanguage.English, "ClearCropBtn") => "Clear Selection",
+        (AppLanguage.German, "CropHint") => "Ziehe mit der Maus auf dem Bild, um einen rechteckigen Ausschnitt auszuwählen.",
+        (AppLanguage.English, "CropHint") => "Drag on the image to select a rectangular excerpt.",
+        (AppLanguage.German, "FitWidthBtn") => "An Breite anpassen",
+        (AppLanguage.English, "FitWidthBtn") => "Fit Width",
+        (AppLanguage.German, "ActualSizeBtn") => "Originalgröße (100%)",
+        (AppLanguage.English, "ActualSizeBtn") => "Actual Size (100%)",
+        (AppLanguage.German, "VeryLongImageWarning") => "Sehr langes Bild: Beim Export als einzelne PDF-Seite oder starkem Verkleinern kann Text schwer lesbar sein. Empfehlung: Mehrseitiges A4-PDF oder Original-PNG.",
+        (AppLanguage.English, "VeryLongImageWarning") => "Very long image: Scaling onto a single PDF page may make text hard to read. Recommended: Paged A4 PDF or full-resolution PNG.",
+        (AppLanguage.German, "CopiedToClipboard") => "Bild wurde in die Zwischenablage kopiert.",
+        (AppLanguage.English, "CopiedToClipboard") => "Image copied to clipboard.",
+        (AppLanguage.German, "SavedSuccessfully") => "Erfolgreich gespeichert:",
+        (AppLanguage.English, "SavedSuccessfully") => "Saved successfully:",
+
+        _ => key
+    };
+}

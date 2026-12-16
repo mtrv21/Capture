@@ -1,0 +1,14 @@
+# .NET build output
+**/bin/
+**/obj/
+TestResults/
+/artifacts/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local .NET CLI state
+.dotnet/
+.dotnet-cli-home/

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ScrollCapture.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ScrollCapture.App.Controls"
+    Title="Capture">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid" Padding="16" ColumnSpacing="14">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="R" Modifiers="Control" Invoked="OnShortcutSelectRegion" />
+            <KeyboardAccelerator Key="M" Modifiers="Control" Invoked="OnShortcutStartManual" />
+            <KeyboardAccelerator Key="A" Modifiers="Control" Invoked="OnShortcutStartAuto" />
+            <KeyboardAccelerator Key="S" Modifiers="Control" Invoked="OnShortcutSavePng" />
+            <KeyboardAccelerator Key="C" Modifiers="Control" Invoked="OnShortcutCopyAll" />
+            <KeyboardAccelerator Key="F9" Invoked="OnShortcutFinish" />
+            <KeyboardAccelerator Key="Escape" Invoked="OnShortcutCancel" />
+        </Grid.KeyboardAccelerators>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Control Panel -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12" Padding="0,0,6,0">
+
+                <!-- 1. Target Selection Card -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="14">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TargetSectionTitleText"
+                                       Style="{StaticResource SubtitleTextBlockStyle}"
+                                       VerticalAlignment="Center"
+                                       TextWrapping="Wrap" />
+                            <Button x:Name="RefreshWindowsBtn"
+                                    Grid.Column="1"
+                                    Click="OnRefreshWindowsClick"
+                                    Padding="12,5" />
+                        </Grid>
+
+                        <TextBlock x:Name="SelectWindowLabel"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="WindowsCombo"
+                                  HorizontalAlignment="Stretch"
+                                  SelectionChanged="OnWindowSelectionChanged" />
+
+                        <StackPanel Spacing="8">
+                            <Button x:Name="SelectRegionBtn"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="12,7"
+                                    Click="OnSelectRegionClick" />
+                            <Button x:Name="DetectScrollAreaBtn"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="12,7"
+                                    Click="OnDetectScrollAreaClick" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ScrollAreasPanel" Visibility="Collapsed" Spacing="4">
+                            <TextBlock x:Name="ScrollAreaLabel"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <ComboBox x:Name="ScrollAreasCombo"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnScrollAreaSelectionChanged" />
+                        </StackPanel>
+
+                        <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="6" Padding="10">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="ActiveTargetLabel"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="ActiveTargetValueText" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock x:Name="ActiveTargetBoundsText"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Button x:Name="FlashTargetBtn"
+                                        Click="OnFlashTargetClick"
+                                        Padding="12,5"
+                                        Margin="0,4,0,0"
+                                        HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+
+                        <InfoBar x:Name="ElevatedInfoBar" IsOpen="False" Severity="Warning" IsClosable="True" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Capture Controls Card -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="14">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Name="CaptureSectionTitleText"
+                                   Style="{StaticResource SubtitleTextBlockStyle}"
+                                   TextWrapping="Wrap" />
+
+                        <RadioButton x:Name="ModeManualRadio" IsChecked="True" GroupName="CaptureMode" Checked="OnCaptureModeChanged" />
+                        <TextBlock x:Name="ManualHintText"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="28,-6,0,0" />
+
+                        <RadioButton x:Name="ModeAutoRadio" GroupName="CaptureMode" Checked="OnCaptureModeChanged" />
+                        <TextBlock x:Name="AutoHintText"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="28,-6,0,0" />
+
+                        <Button x:Name="StartCaptureBtn"
+                                Style="{StaticResource AccentButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                Padding="12,8"
+                                Click="OnStartCaptureClick"
+                                Margin="0,4,0,0" />
+
+                        <InfoBar x:Name="CaptureFeedbackInfoBar" IsOpen="False" Severity="Informational" IsClosable="True">
+                            <InfoBar.ActionButton>
+                                <Button x:Name="SwitchToManualBtn" Visibility="Collapsed" Click="OnSwitchToManualClick" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Right Preview & Export Area -->
+        <Border Grid.Column="1"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="14">
+            <Grid RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Top Row: Preview Title + Compact Language Switcher -->
+                <Grid Grid.Row="0" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="PreviewSectionTitleText"
+                               Style="{StaticResource SubtitleTextBlockStyle}"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap" />
+                    <ComboBox x:Name="LanguageCombo"
+                              Grid.Column="1"
+                              SelectionChanged="OnLanguageChanged"
+                              Width="116"
+                              VerticalAlignment="Center">
+                        <ComboBoxItem Content="Deutsch" Tag="de" IsSelected="True" />
+                        <ComboBoxItem Content="English" Tag="en" />
+                    </ComboBox>
+                </Grid>
+
+                <!-- Responsive Wrapping Export & Zoom Toolbar -->
+                <controls:WrapPanel Grid.Row="1" HorizontalSpacing="8" VerticalSpacing="8">
+                    <Button x:Name="FitWidthBtn" Padding="12,6" Click="OnFitWidthClick" IsEnabled="False" />
+                    <Button x:Name="ActualSizeBtn" Padding="12,6" Click="OnActualSizeClick" IsEnabled="False" />
+                    <Button x:Name="CopyAllBtn" Padding="12,6" Click="OnCopyAllClick" IsEnabled="False" />
+                    <Button x:Name="SavePngBtn" Style="{StaticResource AccentButtonStyle}" Padding="12,6" Click="OnSavePngClick" IsEnabled="False" />
+                    <Button x:Name="ExportPdfPagedBtn" Padding="12,6" Click="OnExportPdfPagedClick" IsEnabled="False" />
+                    <Button x:Name="ExportPdfSingleBtn" Padding="12,6" Click="OnExportPdfSingleClick" IsEnabled="False" />
+                    <Button x:Name="SaveJpegBtn" Padding="12,6" Click="OnSaveJpegClick" IsEnabled="False" />
+                </controls:WrapPanel>
+
+                <!-- Warnings / Result Info -->
+                <StackPanel Grid.Row="2" Spacing="6">
+                    <InfoBar x:Name="PreviewWarningInfoBar" IsOpen="False" Severity="Warning" IsClosable="True" />
+                    <InfoBar x:Name="ExportStatusInfoBar" IsOpen="False" Severity="Success" IsClosable="True" />
+                </StackPanel>
+
+                <!-- Responsive Crop Excerpt Bar -->
+                <Border Grid.Row="3"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        CornerRadius="6"
+                        Padding="10,8">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="CropHintText"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   TextWrapping="Wrap" />
+                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                            <TextBlock x:Name="CropDimensionsText" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,4,0" />
+                            <Button x:Name="CropCopyBtn" Padding="12,6" Click="OnCropCopyClick" IsEnabled="False" />
+                            <Button x:Name="CropSaveBtn" Padding="12,6" Click="OnCropSaveClick" IsEnabled="False" />
+                            <Button x:Name="ClearCropBtn" Padding="12,6" Click="OnClearCropClick" IsEnabled="False" />
+                        </controls:WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Preview Canvas -->
+                <Border Grid.Row="4"
+                        Background="#141418"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6">
+                    <ScrollViewer x:Name="PreviewScrollViewer"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Grid x:Name="PreviewImageContainer"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Top"
+                              PointerPressed="OnPreviewPointerPressed"
+                              PointerMoved="OnPreviewPointerMoved"
+                              PointerReleased="OnPreviewPointerReleased">
+                            <Image x:Name="PreviewImage" Stretch="Uniform" />
+                            <Canvas x:Name="CropOverlayCanvas" IsHitTestVisible="False">
+                                <Rectangle x:Name="CropRectVisual"
+                                           Visibility="Collapsed"
+                                           Stroke="#38BDF8"
+                                           StrokeThickness="2"
+                                           Fill="#3338BDF8" />
+                            </Canvas>
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
