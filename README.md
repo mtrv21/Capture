@@ -6,7 +6,9 @@ Lokales Windows-Desktop-Tool für Scroll-Screenshots (PowerShell, Browser, AWS-K
 
 ## Download für Windows
 
-Die aktuelle Windows-Version gibt es auf der [GitHub-Releases-Seite](https://github.com/mtrv21/Capture/releases/latest). Lade die ZIP-Datei herunter, entpacke sie vollständig und starte `Capture.exe`. Die .NET-Laufzeit und das Windows App SDK sind im ZIP enthalten. Du musst nichts zusätzlich installieren. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
+Die aktuelle Windows-Version gibt es auf der [GitHub-Releases-Seite](https://github.com/mtrv21/Capture/releases/latest). Für die normale Installation lade `Capture-Setup-...-Windows-x64.exe` herunter und starte das Setup. Capture wird im Benutzerprofil installiert und erscheint danach im Startmenü und in der Windows-Suche. Eine Desktopverknüpfung kann während des Setups optional erstellt werden. Die .NET-Laufzeit und das Windows App SDK sind im Installer enthalten; es muss nichts separat heruntergeladen oder installiert werden. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
+
+Das ZIP-Paket ist weiterhin als portable Variante verfügbar: vollständig entpacken und `Capture.exe` starten.
 
 ## Motivation und Produktziele
 
@@ -55,16 +57,27 @@ Die Lösung ist bewusst plattformgetrennt aufgebaut, damit macOS später ergänz
 - **Windows 10 (ab 19041) oder Windows 11 (x64)**
 - **.NET 11 SDK** zum Bauen (Version `11.0.100` oder neuer)
 - **Windows App SDK 1.7**: Wird durch `WindowsAppSDKSelfContained=true` direkt in den Ausgabeordner mitgeliefert — es ist **keine** separate MSIX-Installation nötig.
+- **Inno Setup 6** zum Erstellen des Windows-Installers. Nutzerinnen und Nutzer müssen Inno Setup nicht installieren.
 
 ### Bauen
 
 ```powershell
-dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -o artifacts\Capture-1.0.0
+dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -o artifacts\Capture-1.0.0-standalone
 ```
+
+### Windows-Installer erstellen
+
+Nach dem Publish erstellt Inno Setup aus dem selbstständigen Ausgabeordner eine Setup-Datei. Inno Setup 6 muss dafür nur auf dem Entwicklungs-PC installiert sein:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
+```
+
+Der Installer wird unter `artifacts\Capture-Setup-1.0.0-Windows-x64.exe` erstellt. Er installiert Capture pro Benutzer, legt eine Startmenü-Verknüpfung an und bietet optional eine Desktop-Verknüpfung an. Nutzer benötigen keine separate .NET- oder Windows App SDK-Installation.
 
 ### Starten
 
-Das veröffentlichte ZIP enthält die App, die .NET-Laufzeit und das Windows App SDK. Nach dem Entpacken startest du `Capture.exe` per Doppelklick. Es ist keine zusätzliche Runtime-Installation nötig.
+Der Installer legt die App samt .NET-Laufzeit und Windows App SDK im Benutzerprofil ab und erstellt einen Startmenü-Eintrag. Die portable ZIP-Variante enthält ebenfalls alle Laufzeitdateien und kann ohne Installation gestartet werden.
 
 Beim lokalen Bauen wird die Anwendung direkt aus dem Ausgabeordner gestartet:
 
