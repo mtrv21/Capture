@@ -168,7 +168,10 @@ public sealed class ScrollCaptureSession
                             ErrorMessage: scrollRes.Detail);
                     }
 
-                    await Task.Delay(320, ct);
+                    // Allow slower/high-DPI apps time to finish their scroll animation
+                    // before matching frames. A few follow-up samples below wait for
+                    // the viewport to settle, avoiding seams from mid-animation frames.
+                    await Task.Delay(220, ct);
                 }
                 else
                 {
@@ -188,6 +191,27 @@ public sealed class ScrollCaptureSession
                 }
 
                 var candidate = frameRes.Image;
+
+                if (mode == CaptureMode.Auto)
+                {
+                    for (int attempt = 0; attempt < 4; attempt++)
+                    {
+                        await Task.Delay(130, ct);
+                        var settled = _capturer.CaptureRegion(target.Bounds, hwnd);
+                        if (!settled.Success || settled.Image is null)
+                        {
+                            return new CaptureSessionOutcome(
+                                CaptureStatus.Failed,
+                                ErrorCode: settled.ErrorCode,
+                                ErrorMessage: settled.ErrorMessage);
+                        }
+
+                        bool viewportSettled = candidate.ComputeMeanDiff(settled.Image) < 0.9;
+                        candidate = settled.Image;
+                        if (viewportSettled)
+                            break;
+                    }
+                }
 
                 // In manual mode, if content just changed, wait briefly for scroll/render stabilization.
                 if (mode == CaptureMode.Manual && lastPolled.ComputeMeanDiff(candidate) >= 0.9)
