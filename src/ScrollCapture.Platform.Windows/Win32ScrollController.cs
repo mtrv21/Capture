@@ -7,6 +7,9 @@ namespace ScrollCapture.Platform.Windows;
 
 public sealed class Win32ScrollController : IScrollController
 {
+    private NativeMethods.POINT? _cursorPositionBeforeAutoScroll;
+    private NativeMethods.POINT? _autoScrollCursorPosition;
+
     public ScrollAttemptResult PrepareForAutoScroll(CaptureTarget target)
     {
         if (target.Window is { } win)
@@ -46,13 +49,24 @@ public sealed class Win32ScrollController : IScrollController
             }
         }
 
-        // Position cursor at center of the target capture area without clicking (never alter app state).
+        // Keep the wheel over the target, but near its top edge. Centering it over
+        // content creates persistent hover highlights (for example on Spotify rows).
         int cx = target.Bounds.X + target.Bounds.Width / 2;
-        int cy = target.Bounds.Y + target.Bounds.Height / 2;
-        NativeMethods.SetCursorPos(cx, cy);
+        int topInset = Math.Clamp(target.Bounds.Height / 36, 16, 48);
+        int cy = target.Bounds.Y + Math.Min(topInset, Math.Max(0, target.Bounds.Height - 1));
+        if (_cursorPositionBeforeAutoScroll is null && NativeMethods.GetCursorPos(out var originalPosition))
+            _cursorPositionBeforeAutoScroll = originalPosition;
 
-        // Send smooth incremental wheel notches so overlap matching stays reliable.
+        NativeMethods.SetCursorPos(cx, cy);
+        _autoScrollCursorPosition = new NativeMethods.POINT { X = cx, Y = cy };
+
+        // High-DPI displays often turn one wheel notch into a larger physical-pixel
+        // jump. Use smaller steps there to preserve enough overlap for stitching.
         int steps = Math.Max(1, wheelNotches);
+        if (target.Window is { } dpiWindow && NativeMethods.GetDpiForWindow(dpiWindow.Handle) >= 144)
+            steps = Math.Min(steps, 1);
+
+        // Send incremental wheel notches so overlap matching stays reliable.
         for (int i = 0; i < steps; i++)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -78,5 +92,20 @@ public sealed class Win32ScrollController : IScrollController
         }
 
         return new ScrollAttemptResult(ScrollOutcome.Scrolled);
+    }
+
+    public void RestoreCursorPosition()
+    {
+        if (_cursorPositionBeforeAutoScroll is not { } original || _autoScrollCursorPosition is not { } scrollPosition)
+            return;
+
+        if (NativeMethods.GetCursorPos(out var current) &&
+            current.X == scrollPosition.X && current.Y == scrollPosition.Y)
+        {
+            NativeMethods.SetCursorPos(original.X, original.Y);
+        }
+
+        _cursorPositionBeforeAutoScroll = null;
+        _autoScrollCursorPosition = null;
     }
 }
