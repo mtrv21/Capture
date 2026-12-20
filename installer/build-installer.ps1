@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$publishDir = Join-Path $repoRoot 'artifacts\Capture-1.0.0-standalone'
+$publishDir = Join-Path $repoRoot 'artifacts\Capture-1.0.1-standalone'
 $scriptPath = Join-Path $PSScriptRoot 'Capture.iss'
 
 if (-not $CompilerPath) {
