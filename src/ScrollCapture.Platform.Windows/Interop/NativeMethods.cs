@@ -171,6 +171,9 @@ internal static class NativeMethods
     public static extern int GetSystemMetrics(int nIndex);
 
     [DllImport("user32.dll")]
+    public static extern uint GetDpiForWindow(nint hWnd);
+
+    [DllImport("user32.dll")]
     public static extern nint GetDC(nint hWnd);
 
     [DllImport("user32.dll")]

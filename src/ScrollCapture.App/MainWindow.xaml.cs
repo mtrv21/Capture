@@ -370,6 +370,7 @@ public sealed partial class MainWindow : Window
         }
         finally
         {
+            _scrollController.RestoreCursorPosition();
             StopGlobalHotkeyMonitor();
             _hudWindow?.Close();
             _hudWindow = null;

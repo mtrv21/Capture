@@ -36,6 +36,11 @@ public interface IScrollController
     /// Scrolls down by one step without modifying or clicking interactive controls in the target app.
     /// </summary>
     Task<ScrollAttemptResult> ScrollDownStepAsync(CaptureTarget target, int wheelNotches = 4, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Restores the cursor position after automatic scrolling, if the user has not moved it.
+    /// </summary>
+    void RestoreCursorPosition();
 }
 
 public interface IClipboardService

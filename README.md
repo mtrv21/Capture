@@ -16,7 +16,25 @@ Die ersten Ergebnisse waren auch nicht das, was ich wollte: Die Bilder wirkten w
 
 Auch die Oberfläche hat mich gestört. Beschriftungen waren zu klein, manche Knöpfe schwer zu verstehen und die Vorschau sass nicht so, wie ich es erwartet hatte. Bei einem Monitor durfte ausserdem das Aufnahme-Menü nicht im fertigen Screenshot auftauchen. Genau solche Dinge habe ich beim Testen immer wieder bemängelt und verbessert.
 
-Mein Ziel war eine einfache App, die den ganzen Inhalt möglichst sauber in einem langen Bild erfasst. Danach soll ich das ganze Bild abgeben oder nur die wichtigen Stellen ausschneiden können. Capture soll mit möglichst vielen Apps funktionieren und ohne unnötige Schritte auskommen. Bei der Umsetzung habe ich auch darauf geachtet, den Code übersichtlich aufzubauen, damit ich ihn später besser verstehen und erweitern kann.
+Mein Ziel war eine einfache App, die den ganzen Inhalt möglichst sauber in einem langen Bild erfasst. Danach soll ich das ganze Bild abgeben oder nur die wichtigen Stellen ausschneiden können. Capture soll mit möglichst vielen Apps funktionieren und mit möglichst wenigen Klicks auskommen. Bei der Umsetzung habe ich auch darauf geachtet, den Code übersichtlich aufzubauen, damit ich ihn später besser verstehen und erweitern kann.
+
+## Was ich bei der Entwicklung angewendet habe
+
+Bei Capture konnte ich bereits Gelerntes praktisch anwenden. Ich habe das Problem zuerst in konkrete Anforderungen und User Stories übersetzt: Ich möchte das Ziel und den Aufnahmebereich selbst wählen, den Start kontrollieren, manuell oder automatisch scrollen und am Ende ein zusammenhängendes Bild oder einen Ausschnitt davon erhalten.
+
+Benutzerfreundlichkeit war dabei ein wichtiges Ziel. Die Beschriftungen sollen verständlich sein, wichtige Funktionen gut erreichbar und der Ablauf möglichst einfach. Deshalb habe ich Capture wiederholt selbst benutzt und konkrete Probleme festgehalten – zum Beispiel abgeschnittene Bereiche, schwer lesbare Knöpfe, störende Aufnahme-Menüs oder Unterschiede zwischen Apps und Displays. Daraus sind schrittweise Verbesserungen entstanden.
+
+Ich habe auch auf Clean Code und eine klare Aufteilung geachtet: Die plattformunabhängige Aufnahme- und Bildzusammensetzung liegt getrennt von den Windows-Funktionen und der Oberfläche. So kann ich die einzelnen Teile leichter verstehen, ändern und prüfen.
+
+Für grössere Anpassungen nutze ich eigene Git-Branches. Dort kann ich Änderungen getrennt entwickeln und überprüfen, bevor sie mit dem übrigen Stand zusammengeführt werden. Das hilft mir, den Entwicklungsverlauf nachvollziehbar zu halten und Änderungen gezielter zu testen.
+
+Für zentrale Teile habe ich Unit-Tests eingesetzt. Sie prüfen zum Beispiel, ob mehrere überlappende Aufnahmen korrekt zu einem langen Bild zusammengesetzt werden, ob fixierte Kopf- und Fussbereiche berücksichtigt werden und ob der PDF-Export die erwarteten Seiten erzeugt. So kann ich wichtige Funktionen nach Änderungen erneut prüfen.
+
+Ein Test auf einem weiteren Gerät hat mir ausserdem gezeigt, dass Display-Skalierung und das Verhalten einzelner Apps das Ergebnis beeinflussen können. Deshalb verwendet das automatische Scrollen auf hochauflösenden Fenstern kleinere Schritte und wartet nach dem Scrollen auf ein ruhigeres Bild, bevor der nächste Abschnitt zusammengesetzt wird. Während der Aufnahme bewegt Capture den Mauszeiger aus dem Listenbereich und stellt seine ursprüngliche Position danach wieder her, sofern er nicht manuell bewegt wurde. Je nach App kann die automatische Aufnahme trotzdem unterschiedlich reagieren; dafür gibt es weiterhin den manuellen Modus.
+
+## Bedienung und Datenschutz
+
+Capture verarbeitet die Aufnahme lokal auf dem Gerät. Screenshots werden nicht an einen Cloud-Dienst übertragen. Die App klickt nicht in der Ziel-App und gibt dort keinen Text ein; beim automatischen Aufnehmen sendet sie Scroll-Ereignisse. Die fertige Aufnahme kann als PNG, optional als JPEG oder PDF gespeichert werden. Einzelne Bereiche lassen sich ausschneiden, kopieren oder separat speichern.
 
 ## Open Source
 
@@ -37,6 +55,7 @@ Die Lösung ist bewusst plattformgetrennt aufgebaut, damit macOS später ergänz
   - `Win32WindowEnumerator.cs` – Fenstererkennung (`EnumWindows`, `DwmGetWindowAttribute`), UI-Automation-Erkennung von Scroll-Bereichen (`IUIAutomation`) und UIPI-Admin-Prüfung
   - `Win32ScreenCapturer.cs` – native GDI-Bildschirmaufnahme (`BitBlt` + `CreateDIBSection`) in Originalauflösung (Per-Monitor-DPI-aware)
   - `Win32ScrollController.cs` – sicheres Scrollen via `SendInput` (`MOUSEEVENTF_WHEEL`) ohne Klicks oder Eingaben in der Ziel-App
+  - `CaptureOverlayExclusion.cs` – blendet das Aufnahme-Menü bei unterstützten Windows-Aufnahmen aus, damit es nicht im eigenen Screenshot landet
   - `Win32RegionSelector.cs` – Vollbild-Overlay für frei wählbare rechteckige Bildschirmbereiche
   - `Win32ClipboardService.cs` & `WinRtImageCodec.cs` – PNG (Standard), optionales JPEG und Zwischenablage (`PNG` + `CF_DIB`)
 - **`src/ScrollCapture.App`** (`WinUI 3`, `WindowsPackageType=None`, `WindowsAppSDKSelfContained=true`):
