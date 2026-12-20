@@ -6,7 +6,7 @@ Lokales Windows-Desktop-Tool für Scroll-Screenshots (PowerShell, Browser, AWS-K
 
 ## Download für Windows
 
-Um die App herunterzuladen, drücke [hier](https://github.com/mtrv21/Capture/releases/latest/download/Capture-Setup-1.0.0-Windows-x64.exe). Der Installer wird direkt heruntergeladen. Starte danach das Setup. Capture wird im Benutzerprofil installiert und erscheint im Startmenü und in der Windows-Suche. Eine Desktopverknüpfung kann während des Setups optional erstellt werden. Die .NET-Laufzeit und das Windows App SDK sind im Installer enthalten; es muss nichts separat heruntergeladen oder installiert werden. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
+Um die App herunterzuladen, drücke [hier](https://github.com/mtrv21/Capture/releases/latest/download/Capture-Setup-1.0.2-Windows-x64.exe). Der Installer wird direkt heruntergeladen. Starte danach das Setup. Capture wird im Benutzerprofil installiert und erscheint im Startmenü und in der Windows-Suche. Eine Desktopverknüpfung kann während des Setups optional erstellt werden. Die .NET-Laufzeit und das Windows App SDK sind im Installer enthalten; es muss nichts separat heruntergeladen oder installiert werden. Unterstützt werden Windows 10 (ab Build 19041) und Windows 11 (x64).
 
 ## Motivation und Produktziele
 
@@ -73,7 +73,7 @@ Die Lösung ist bewusst plattformgetrennt aufgebaut, damit macOS später ergänz
 ### Bauen
 
 ```powershell
-dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -p:DebugType=None -p:DebugSymbols=false -o artifacts\Capture-1.0.0-standalone
+dotnet publish src\ScrollCapture.App\ScrollCapture.App.csproj -c Release -r win-x64 --self-contained true -m:1 -p:WindowsAppSDKSelfContained=true -p:DebugType=None -p:DebugSymbols=false -o artifacts\Capture-1.0.2-standalone
 ```
 
 ### Windows-Installer erstellen
@@ -84,7 +84,7 @@ Nach dem Publish erstellt Inno Setup aus dem selbstständigen Ausgabeordner eine
 powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
 ```
 
-Der Installer wird unter `artifacts\Capture-Setup-1.0.0-Windows-x64.exe` erstellt. Er installiert Capture pro Benutzer, legt eine Startmenü-Verknüpfung an und bietet optional eine Desktop-Verknüpfung an. Nutzer benötigen keine separate .NET- oder Windows App SDK-Installation.
+Der Installer wird unter `artifacts\Capture-Setup-1.0.2-Windows-x64.exe` erstellt. Er installiert Capture pro Benutzer, legt eine Startmenü-Verknüpfung an und bietet optional eine Desktop-Verknüpfung an. Nutzer benötigen keine separate .NET- oder Windows App SDK-Installation.
 
 ### Starten
 

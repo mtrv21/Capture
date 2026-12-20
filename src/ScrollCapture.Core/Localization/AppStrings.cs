@@ -69,8 +69,8 @@ public static class AppStrings
         (AppLanguage.English, "SwitchToManualBtn") => "Switch to Manual Capture",
 
         // Status & errors
-        (AppLanguage.German, "StatusCapturingManual") => "Manuelle Aufnahme läuft — scrolle jetzt im Ziel-Fenster. Klicke auf „Beenden“, wenn du fertig bist.",
-        (AppLanguage.English, "StatusCapturingManual") => "Manual capture running — scroll in the target window now. Click Finish when done.",
+        (AppLanguage.German, "StatusCapturingManual") => "Manuelle Aufnahme läuft — scrolle jetzt im Ziel-Fenster. Drücke F9, wenn du fertig bist.",
+        (AppLanguage.English, "StatusCapturingManual") => "Manual capture running — scroll in the target window now. Press F9 when done.",
         (AppLanguage.German, "StatusCapturingAuto") => "Automatische Aufnahme läuft — bitte Maus und Tastatur kurz ruhen lassen.",
         (AppLanguage.English, "StatusCapturingAuto") => "Auto capture running — please leave mouse and keyboard idle.",
         (AppLanguage.German, "HudCaptureExclusionWarning") => "Windows konnte das Aufnahme-Menü nicht aus Bildschirmaufnahmen ausblenden. Es könnte im Screenshot sichtbar sein.",

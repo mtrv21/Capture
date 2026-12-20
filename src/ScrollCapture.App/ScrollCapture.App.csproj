@@ -5,7 +5,7 @@
     <TargetFramework>net11.0-windows10.0.22621.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <AssemblyName>Capture</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <ApplicationTitle>Capture</ApplicationTitle>
     <ApplicationIcon>..\..\assets\capture-final.ico</ApplicationIcon>
     <RootNamespace>ScrollCapture.App</RootNamespace>
